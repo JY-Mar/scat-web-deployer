@@ -76,9 +76,9 @@ function unpluginFactory(options: WebDeployer.InputOptions): WebDeployer.Options
   // 判断环境，查看是否可以上传
   async function endHandler(): Promise<void> {
     return new Promise((resolve, reject) => {
-      const ARGV_DEPLOY = process.argv.some((_) => _.includes('deploy')) || false // 从命令中获取deploy
+      const ARGV_DEPLOY = process.argv.some((_) => _.indexOf('deploy') > -1) || false // 从命令中获取deploy
       // 低版本npm不支持
-      // const IS_DEPLOY = process.env.npm_sshConfig_argv?.includes('deploy') || false // 读取命令判断
+      // const IS_DEPLOY = process.env.npm_sshConfig_argv?.indexOf('deploy') > -1 || false // 读取命令判断
 
       const UPLOAD = !!process.env.UPLOAD // 手动设置UPLOAD
       if (ARGV_DEPLOY || UPLOAD) {

@@ -1,6 +1,6 @@
 {
   "name": "@scat1995/deployer",
-  "version": "2.1.3",
+  "version": "2.1.4",
   "description": "Dist folder Uploader",
   "type": "module",
   "author": "JY-Mar",
@@ -33,7 +33,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "rimraf dist && tsup && node scripts/rewritecjs.cjs",
+    "build": "rimraf dist && tsup && node scripts/rewritecjs.mjs",
     "link-g": "npm link",
     "unlink-g": "npm unlink @scat1995/deployer -g",
     "reinstall": "npm install",
